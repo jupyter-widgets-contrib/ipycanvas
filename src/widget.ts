@@ -1399,6 +1399,10 @@ export class CanvasView extends DOMWidgetView {
       handleEvent: this.onKeyDown.bind(this)
     }, { passive: false });
 
+    this.el.addEventListener('keyup', {
+      handleEvent: this.onKeyUp.bind(this)
+    }, { passive: false });
+
     this.el.setAttribute('tabindex', '0');
 
     this.updateCanvas();
@@ -1498,12 +1502,20 @@ export class CanvasView extends DOMWidgetView {
   }
 
   private onKeyDown(event: KeyboardEvent) {
+    this.sendKeyEvent('key_down', event);
+  }
+
+  private onKeyUp(event: KeyboardEvent) {
+    this.sendKeyEvent('key_up', event);
+  }
+
+  private sendKeyEvent(name: string, event: KeyboardEvent) {
     event.preventDefault();
     event.stopPropagation();
 
     this.model.send(
       {
-        event: 'key_down',
+        event: name,
         key: event.key,
         shift_key: event.shiftKey,
         ctrl_key: event.ctrlKey,

@@ -62,6 +62,10 @@ Those methods take a callback function as single argument, this callback functio
 Keyboard events
 ---------------
 
+The following built-in keyboard events are supported: ``key_down`` and ``key_up``. You can define Python callback functions that will be called whenever a key is pressed or released, using the ``on_key_down`` and ``on_key_up`` methods.
+
+Those methods take a callback function as single argument, this callback function must take four positional arguments: the ``key`` that was pressed or released, and the ``shift_key``, ``ctrl_key`` and ``meta_key`` modifier states.
+
 .. code-block:: python
 
     from ipywidgets import Output
@@ -70,13 +74,22 @@ Keyboard events
 
 
     @out.capture()
-    def on_keyboard_event(key, shift_key, ctrl_key, meta_key):
-        print("Keyboard event:", key, shift_key, ctrl_key, meta_key)
+    def on_key_down_event(key, shift_key, ctrl_key, meta_key):
+        print("Key down event:", key, shift_key, ctrl_key, meta_key)
 
 
-    canvas.on_key_down(on_keyboard_event)
+    @out.capture()
+    def on_key_up_event(key, shift_key, ctrl_key, meta_key):
+        print("Key up event:", key, shift_key, ctrl_key, meta_key)
+
+
+    canvas.on_key_down(on_key_down_event)
+    canvas.on_key_up(on_key_up_event)
 
     display(out)
+
+.. note::
+    The canvas must have keyboard focus to receive these events. Clicking on it gives it focus.
 
 ipyevents
 ---------
