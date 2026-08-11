@@ -598,6 +598,7 @@ class Canvas(_CanvasBase):
     _touch_cancel_callbacks = Instance(CallbackDispatcher, ())
 
     _key_down_callbacks = Instance(CallbackDispatcher, ())
+    _key_up_callbacks = Instance(CallbackDispatcher, ())
 
     ATTRS = {
         "fill_style": 0,
@@ -1549,6 +1550,10 @@ class Canvas(_CanvasBase):
         """Register a callback that will be called on keyboard event."""
         self._key_down_callbacks.register_callback(callback, remove=remove)
 
+    def on_key_up(self, callback, remove=False):
+        """Register a callback that will be called when a key is released."""
+        self._key_up_callbacks.register_callback(callback, remove=remove)
+
     def __setattr__(self, name, value):
         super(Canvas, self).__setattr__(name, value)
 
@@ -1595,6 +1600,13 @@ class Canvas(_CanvasBase):
 
         if content.get("event", "") == "key_down":
             self._key_down_callbacks(
+                content["key"],
+                content["shift_key"],
+                content["ctrl_key"],
+                content["meta_key"],
+            )
+        if content.get("event", "") == "key_up":
+            self._key_up_callbacks(
                 content["key"],
                 content["shift_key"],
                 content["ctrl_key"],
@@ -1796,6 +1808,10 @@ class MultiCanvas(_CanvasBase):
     def on_key_down(self, callback, remove=False):
         """Register a callback that will be called on keyboard event."""
         self._canvases[-1].on_key_down(callback, remove=remove)
+
+    def on_key_up(self, callback, remove=False):
+        """Register a callback that will be called when a key is released."""
+        self._canvases[-1].on_key_up(callback, remove=remove)
 
     def clear(self):
         """Clear the Canvas."""
