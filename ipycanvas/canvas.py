@@ -1500,53 +1500,107 @@ class Canvas(_CanvasBase):
 
     # Events
     def on_client_ready(self, callback, remove=False):
-        """Register a callback that will be called when a new client is ready to receive draw commands.
+        """Register or remove a callback that will be called when a new client is ready to receive draw commands.
 
         When a new client connects to the kernel he will get an empty Canvas (because the canvas is
         almost stateless, the new client does not know what draw commands were previously sent). So
         this function is useful for replaying your drawing whenever a new client connects and is
         ready to receive draw commands.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
         """
         self._client_ready_callbacks.register_callback(callback, remove=remove)
 
     def on_mouse_move(self, callback, remove=False):
-        """Register a callback that will be called on mouse move."""
+        """Register or remove a callback that will be called on mouse move.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._mouse_move_callbacks.register_callback(callback, remove=remove)
 
     def on_mouse_down(self, callback, remove=False):
-        """Register a callback that will be called on mouse click down."""
+        """Register or remove a callback that will be called on mouse click down.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._mouse_down_callbacks.register_callback(callback, remove=remove)
 
     def on_mouse_up(self, callback, remove=False):
-        """Register a callback that will be called on mouse click up."""
+        """Register or remove a callback that will be called on mouse click up.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._mouse_up_callbacks.register_callback(callback, remove=remove)
 
     def on_mouse_out(self, callback, remove=False):
-        """Register a callback that will be called on mouse out of the canvas."""
+        """Register or remove a callback that will be called on mouse out of the canvas.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._mouse_out_callbacks.register_callback(callback, remove=remove)
 
     def on_mouse_wheel(self, callback, remove=False):
-        """Register a callback that will be called on mouse wheel movement."""
+        """Register or remove a callback that will be called on mouse wheel movement.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._mouse_wheel_callbacks.register_callback(callback, remove=remove)
 
     def on_touch_start(self, callback, remove=False):
-        """Register a callback that will be called on touch start (new finger on the screen)."""
+        """Register or remove a callback that will be called on touch start (new finger on the screen).
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._touch_start_callbacks.register_callback(callback, remove=remove)
 
     def on_touch_end(self, callback, remove=False):
-        """Register a callback that will be called on touch end (a finger is not touching the screen anymore)."""
+        """Register or remove a callback that will be called on touch end (a finger is not touching the screen anymore).
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._touch_end_callbacks.register_callback(callback, remove=remove)
 
     def on_touch_move(self, callback, remove=False):
-        """Register a callback that will be called on touch move (finger moving on the screen)."""
+        """Register or remove a callback that will be called on touch move (finger moving on the screen).
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._touch_move_callbacks.register_callback(callback, remove=remove)
 
     def on_touch_cancel(self, callback, remove=False):
-        """Register a callback that will be called on touch cancel."""
+        """Register or remove a callback that will be called on touch cancel.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._touch_cancel_callbacks.register_callback(callback, remove=remove)
 
     def on_key_down(self, callback, remove=False):
-        """Register a callback that will be called on keyboard event."""
+        """Register or remove a callback that will be called on keyboard event.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._key_down_callbacks.register_callback(callback, remove=remove)
 
     def __setattr__(self, name, value):
@@ -1748,53 +1802,107 @@ class MultiCanvas(_CanvasBase):
         raise AttributeError(f"'MultiCanvas' object has no attribute '{name}'")
 
     def on_client_ready(self, callback, remove=False):
-        """Register a callback that will be called when a new client is ready to receive draw commands.
+        """Register or remove a callback that will be called when a new client is ready to receive draw commands.
 
         When a new client connects to the kernel he will get an empty Canvas (because the canvas is
         almost stateless, the new client does not know what draw commands were previously sent). So
         this function is useful for replaying your drawing whenever a new client connects and is
         ready to receive draw commands.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
         """
         self._canvases[-1].on_client_ready(callback, remove=remove)
 
     def on_mouse_move(self, callback, remove=False):
-        """Register a callback that will be called on mouse move."""
+        """Register or remove a callback that will be called on mouse move.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_mouse_move(callback, remove=remove)
 
     def on_mouse_down(self, callback, remove=False):
-        """Register a callback that will be called on mouse click down."""
+        """Register or remove a callback that will be called on mouse click down.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_mouse_down(callback, remove=remove)
 
     def on_mouse_up(self, callback, remove=False):
-        """Register a callback that will be called on mouse click up."""
+        """Register or remove a callback that will be called on mouse click up.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_mouse_up(callback, remove=remove)
 
     def on_mouse_out(self, callback, remove=False):
-        """Register a callback that will be called on mouse out of the canvas."""
+        """Register or remove a callback that will be called on mouse out of the canvas.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_mouse_out(callback, remove=remove)
 
     def on_mouse_wheel(self, callback, remove=False):
-        """Register a callback that will be called on mouse wheel movement."""
+        """Register or remove a callback that will be called on mouse wheel movement.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_mouse_wheel(callback, remove=remove)
 
     def on_touch_start(self, callback, remove=False):
-        """Register a callback that will be called on touch start (new finger on the screen)."""
+        """Register or remove a callback that will be called on touch start (new finger on the screen).
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_touch_start(callback, remove=remove)
 
     def on_touch_end(self, callback, remove=False):
-        """Register a callback that will be called on touch end (a finger is not touching the screen anymore)."""
+        """Register or remove a callback that will be called on touch end (a finger is not touching the screen anymore).
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_touch_end(callback, remove=remove)
 
     def on_touch_move(self, callback, remove=False):
-        """Register a callback that will be called on touch move (finger moving on the screen)."""
+        """Register or remove a callback that will be called on touch move (finger moving on the screen).
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_touch_move(callback, remove=remove)
 
     def on_touch_cancel(self, callback, remove=False):
-        """Register a callback that will be called on touch cancel."""
+        """Register or remove a callback that will be called on touch cancel.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_touch_cancel(callback, remove=remove)
 
     def on_key_down(self, callback, remove=False):
-        """Register a callback that will be called on keyboard event."""
+        """Register or remove a callback that will be called on keyboard event.
+
+        Args:
+            callback (callable): The callback function to register or remove.
+            remove (bool): Set to True to remove the callback instead of registering it.
+        """
         self._canvases[-1].on_key_down(callback, remove=remove)
 
     def clear(self):

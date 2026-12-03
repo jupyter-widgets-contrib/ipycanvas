@@ -78,6 +78,18 @@ Keyboard events
 
     display(out)
 
+Removing an event handler
+-------------------------
+
+You can remove a previously registered event handler by passing ``remove=True`` to the corresponding event registration method (such as ``on_mouse_move``, ``on_mouse_down``, ``on_touch_move``, ``on_key_down``, etc.):
+
+.. code-block:: python
+
+    canvas.on_mouse_move(handle_mouse_move)
+
+    # Later on, remove the event handler
+    canvas.on_mouse_move(handle_mouse_move, remove=True)
+
 ipyevents
 ---------
 
