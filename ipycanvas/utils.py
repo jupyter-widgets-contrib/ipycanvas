@@ -1,5 +1,6 @@
 """Binary module."""
 
+import json
 from io import BytesIO
 
 from PIL import Image as PILImage
@@ -11,8 +12,6 @@ try:
 
     ORJSON_AVAILABLE = True
 except ImportError:
-    import json
-
     ORJSON_AVAILABLE = False
 
 
@@ -65,6 +64,18 @@ def populate_args(arg, args, buffers):
         args.append(arg)
 
 
+def _json_default(obj):
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, np.floating):
+        return float(obj)
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    if isinstance(obj, np.ndarray):
+        return obj.tolist()
+    raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
+
+
 def commands_to_buffer(commands):
     # Turn the commands list into a binary buffer
     if ORJSON_AVAILABLE:
@@ -76,5 +87,8 @@ def commands_to_buffer(commands):
         )
     else:
         return array_to_binary(
-            np.frombuffer(bytes(json.dumps(commands), encoding="utf8"), dtype=np.uint8)
+            np.frombuffer(
+                bytes(json.dumps(commands, default=_json_default), encoding="utf8"),
+                dtype=np.uint8,
+            )
         )
