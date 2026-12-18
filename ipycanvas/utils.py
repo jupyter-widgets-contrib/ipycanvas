@@ -24,9 +24,9 @@ def image_bytes_to_array(im_bytes):
     return np.array(im)
 
 
-def binary_image(ar, quality=75):
+def binary_image(ar, quality=75, *, lossless=False):
     f = BytesIO()
-    if len(ar.shape) == 2:
+    if lossless or len(ar.shape) == 2:
         filetype = "PNG"
     elif ar.shape[2] == 3:
         filetype = "JPEG"
