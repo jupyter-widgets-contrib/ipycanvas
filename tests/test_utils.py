@@ -1,10 +1,12 @@
 import importlib.util
 import json
 import sys
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
 import pytest
+from PIL import Image
 
 
 def _load_utils(monkeypatch=None, hide_orjson=False):
@@ -59,3 +61,20 @@ def test_commands_to_buffer_without_orjson_rejects_unknown_type(monkeypatch):
 
     with pytest.raises(TypeError):
         utils.commands_to_buffer([[0, [object()], 0]])
+
+
+@pytest.mark.parametrize(
+    "shape, expected", [((2, 3), "PNG"), ((2, 3, 3), "JPEG"), ((2, 3, 4), "PNG")]
+)
+def test_binary_image_default_format(shape, expected):
+    utils = _load_utils()
+    data = np.zeros(shape, dtype=np.uint8)
+    with Image.open(BytesIO(utils.binary_image(data))) as image:
+        assert image.format == expected
+
+
+def test_binary_image_lossless_rgb():
+    utils = _load_utils()
+    pixels = np.array([[[255, 0, 0], [0, 0, 255]]], dtype=np.uint8)
+    encoded = utils.binary_image(pixels, lossless=True)
+    np.testing.assert_array_equal(utils.image_bytes_to_array(encoded), pixels)

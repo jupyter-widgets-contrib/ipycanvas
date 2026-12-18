@@ -51,11 +51,17 @@ You can draw from another ``Canvas`` widget. This is the fastest way of drawing 
 From a NumPy array
 ------------------
 
-You can directly draw a NumPy array of pixels on the ``Canvas``, it must be a 3-D array of integers and the last dimension must be 3 or 4 (rgb or rgba), with values going from ``0`` to ``255``.
+You can draw a NumPy array of pixels on the ``Canvas``. Use a 2-D array for
+grayscale or a 3-D array with 3 (RGB) or 4 (RGBA) channels in the last
+dimension. Pixel values should be integers from ``0`` to ``255``.
 
-- ``put_image_data(image_data, x=0, y=0)``:
-    Draw an image on the Canvas. ``image_data`` should be  a NumPy array containing the image to
-    draw and ``x`` and ``y`` the pixel position where to draw (top left pixel of the image).
+- ``put_image_data(image_data, x=0, y=0, *, lossless=False)``:
+    Draw the array with its top left pixel at ``(x, y)``.
+
+RGB arrays use JPEG by default, which can blur fine details or change colors.
+For pixel art or plots where exact colors matter, pass ``lossless=True`` to
+send the array as PNG. This can increase the amount of data transferred.
+Grayscale and RGBA arrays always use PNG.
 
 .. code-block:: python
 
@@ -75,7 +81,7 @@ You can directly draw a NumPy array of pixels on the ``Canvas``, it must be a 3-
     image_data = np.stack((red_channel, blue_channel, green_channel), axis=2)
 
     canvas = Canvas(width=image_data.shape[0], height=image_data.shape[1])
-    canvas.put_image_data(image_data, 0, 0)
+    canvas.put_image_data(image_data, 0, 0, lossless=True)
 
     canvas
 
