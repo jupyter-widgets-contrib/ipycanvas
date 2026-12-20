@@ -1406,14 +1406,17 @@ class Canvas(_CanvasBase):
             self, COMMANDS["drawImage"], [serialized_image, x, y, width, height]
         )
 
-    def put_image_data(self, image_data, x=0, y=0):
+    def put_image_data(self, image_data, x=0, y=0, *, lossless=False):
         """Draw an image on the Canvas.
 
         ``image_data`` should be  a NumPy array containing the image to draw and ``x`` and ``y`` the pixel position where to
         draw. Unlike the CanvasRenderingContext2D.putImageData method, this method **is** affected by the canvas transformation
         matrix, and supports transparency.
+
+        RGB arrays use JPEG by default. Set ``lossless=True`` to send them as PNG
+        and preserve exact pixel values. Grayscale and RGBA arrays always use PNG.
         """
-        image_buffer = binary_image(image_data)
+        image_buffer = binary_image(image_data, lossless=lossless)
         self._canvas_manager.send_draw_command(
             self, COMMANDS["putImageData"], [x, y], [image_buffer]
         )
