@@ -1491,7 +1491,7 @@ class Canvas(_CanvasBase):
 
     # Extras
     def clear(self):
-        """Clear the entire canvas. This is the same as calling ``clear_rect(0, 0, canvas.width, canvas.height)``."""
+        """Clear the entire canvas without applying or changing the current transform."""
         self._canvas_manager.send_draw_command(self, COMMANDS["clear"])
 
     def flush(self):
