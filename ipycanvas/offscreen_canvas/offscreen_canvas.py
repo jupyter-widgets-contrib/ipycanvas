@@ -102,7 +102,11 @@ class OffscreenCanvas(OffscreenCanvasCore):
   
     # ipycanvas api
     def clear(self):
+        """Clear the entire canvas without applying or changing the current transform."""
+        self._ctx.save()
+        self._ctx.resetTransform()
         self._ctx.clearRect(0, 0, self._canvas.width, self._canvas.height)
+        self._ctx.restore()
     
     # for compatibility with the regular canvas
     def sleep(self, seconds):
@@ -229,9 +233,6 @@ class OffscreenCanvas(OffscreenCanvasCore):
         self._ctx.setTransform(a, b, c, d, e, f)
     def reset_transform(self):
         self._ctx.resetTransform()  
-    def clear(self):
-        """Clear the canvas."""
-        self._ctx.clearRect(0, 0, self._canvas.width, self._canvas.height)
         
     def flush(self):
         """Flush the canvas. In the offscreen canvas version this does nothing."""
