@@ -138,7 +138,9 @@ class OffscreenCanvas(OffscreenCanvasCore):
         self._ctx.fillRect(x, y, width, height)
     def stroke_rect(self, x, y, width, height):
         self._ctx.strokeRect(x, y, width, height)
-    def clear_rect(self):
+    def clear_rect(self, x, y, width, height=None):
+        if height is None:
+            height = width
         self._ctx.clearRect(x, y, width, height)
     def fill_arc(self, x, y, radius, start_angle, end_angle, anticlockwise=False):
         self._ctx.fillArc(x, y, radius, start_angle, end_angle, anticlockwise)
@@ -289,8 +291,7 @@ class OffscreenCanvas(OffscreenCanvasCore):
     
     def put_image_data(self, image_data, x=0,y=0):
         n_dim = image_data.ndim
-        width = image_data.shape[0]
-        height = image_data.shape[1]
+        height, width = image_data.shape[:2]
         if n_dim == 2:
             # grayscale image
             # convert to RGBA
@@ -301,6 +302,7 @@ class OffscreenCanvas(OffscreenCanvasCore):
         elif n_dim == 3 and image_data.shape[-1] == 1:
             # single channel image (grayscale)
             # convert to RGBA
+            image_data = np.repeat(image_data, 3, axis=-1)
             image_data = np.concatenate((image_data, np.full(image_data.shape[:2] + (1,), 255)), axis=-1)
 
         elif n_dim == 3: 
@@ -547,8 +549,8 @@ class OffscreenCanvas(OffscreenCanvasCore):
     def stroke_styled_polygons(self, points, color, alpha=1, points_per_polygon=None):
         flat_points, points_per_item, num_items = self._prepare_multipoint(points, points_per_polygon)
         self._buffers[4][0:4] = [
-            self._fill_buffer_with_scalars(0, flat_points.shape[0]),
-            self._fill_buffer_with_scalars(1, points_per_item.shape[0]),
+            self._fill_buffer_with_scalars(0, flat_points),
+            self._fill_buffer_with_scalars(1, points_per_item),
             self._fill_buffer_with_colors(2,  color),
             self._fill_buffer_with_scalars(3, alpha),
         ]
