@@ -1932,6 +1932,9 @@ class MultiRoughCanvas(MultiCanvas):
             *args, _canvases=[RoughCanvas() for _ in range(n_canvases)], **kwargs
         )
 
+        if self._canvases:
+            self.on_msg(self._canvases[-1]._handle_frontend_event)
+
 
 @contextmanager
 def hold_canvas(canvas=None):
