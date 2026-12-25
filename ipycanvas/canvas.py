@@ -1948,8 +1948,10 @@ def hold_canvas(canvas=None):
     orig_caching = _CANVAS_MANAGER._caching
 
     _CANVAS_MANAGER._caching = True
-    yield
-    _CANVAS_MANAGER.flush()
+    try:
+        yield
+    finally:
+        _CANVAS_MANAGER.flush()
 
-    if not orig_caching:
-        _CANVAS_MANAGER._caching = False
+        if not orig_caching:
+            _CANVAS_MANAGER._caching = False
