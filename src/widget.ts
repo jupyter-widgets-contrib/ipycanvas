@@ -149,6 +149,8 @@ export class CanvasManagerModel extends WidgetModel {
         await this.onCommand(command, buffers);
       });
     });
+
+    this.send({ event: 'client_ready' }, {});
   }
 
   private async onCommand(command: any, buffers: any) {
@@ -186,11 +188,19 @@ export class CanvasManagerModel extends WidgetModel {
 
     const name: string = COMMANDS[command[0]];
     const args: any[] = command[1];
-    switch (name) {
-      case 'switchCanvas':
-        await this.switchCanvas(args[0]);
+    if (name === 'switchCanvas') {
+      await this.switchCanvas(args[0]);
+      if (this.currentCanvas !== undefined) {
         this.canvasesToUpdate.push(this.currentCanvas);
-        break;
+      }
+      return;
+    }
+
+    if (this.currentCanvas === undefined) {
+      return;
+    }
+
+    switch (name) {
       case 'sleep':
         await this.currentCanvas.sleep(args[0]);
         break;
@@ -372,7 +382,7 @@ export class CanvasManagerModel extends WidgetModel {
     );
   }
 
-  private currentCanvas: CanvasModel;
+  private currentCanvas: CanvasModel | undefined;
   private currentProcessing: Promise<void> = Promise.resolve();
   private canvasesToUpdate: CanvasModel[] = [];
 

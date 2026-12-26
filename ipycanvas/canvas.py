@@ -208,8 +208,32 @@ class _CanvasManager(Widget):
         self._commands_cache = []
         self._buffers_cache = []
         self._current_canvas = None
+        self._cache_initial_canvas = None
 
         super(_CanvasManager, self).__init__()
+
+        self.on_msg(self._handle_frontend_event)
+
+    def _handle_frontend_event(self, _, content, buffers):
+        if content.get("event", "") == "client_ready":
+            if (
+                self._caching
+                and self._commands_cache
+                and self._cache_initial_canvas is not None
+                and self._commands_cache[0][0] != COMMANDS["switchCanvas"]
+            ):
+                self._commands_cache.insert(
+                    0,
+                    [
+                        COMMANDS["switchCanvas"],
+                        [
+                            widget_serialization["to_json"](
+                                self._cache_initial_canvas, None
+                            )
+                        ],
+                    ],
+                )
+            self._current_canvas = None
 
     def send_draw_command(self, canvas, name, args=[], buffers=[]):
         while len(args) and args[len(args) - 1] is None:
@@ -218,6 +242,8 @@ class _CanvasManager(Widget):
 
     def send_command(self, canvas, command, buffers=[]):
         if self._caching:
+            if not self._commands_cache:
+                self._cache_initial_canvas = canvas
             if self._current_canvas is not canvas:
                 self._commands_cache.append(
                     [
@@ -252,6 +278,7 @@ class _CanvasManager(Widget):
 
         self._commands_cache = []
         self._buffers_cache = []
+        self._cache_initial_canvas = None
 
     def _send_custom(self, command, buffers=[]):
         metadata, command_buffer = commands_to_buffer(command)
